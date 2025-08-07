@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #0f172a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .desktop-nav {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 2rem;
+            }
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+        
+        .mobile-menu-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu {
+            background-color: #1e293b;
+            padding: 0.75rem 1rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+        
+        .mobile-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mobile-link:hover {
+            color: #60a5fa;
+        }
+        
+        /* Hero Section */
+        .contact-hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-hero p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+        
+        /* Contact Layout */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        
+        @media (min-width: 1024px) {
+            .contact-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Form Section */
+        .contact-form-section {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .form-container {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .form-header {
+            margin-bottom: 3rem;
+        }
+        
+        .form-header h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        
+        .form-header p {
+            color: #4b5563;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        
+        .form-textarea {
+            min-height: 9rem;
+            resize: vertical;
+        }
+        
+        .char-count {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        
+        .submit-btn {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .submit-btn:disabled {
+            background-color: #93c5fd;
+            cursor: not-allowed;
+        }
+        
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+        
+        .alert-success {
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+        
+        .alert-error {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+        
+        /* Info Section */
+        .contact-info-section {
+            padding: 5rem 0;
+            background-color: #0f172a;
+            color: white;
+        }
+        
+        .info-container {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .info-header {
+            margin-bottom: 3rem;
+        }
+        
+        .info-header h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .info-header p {
+            color: #d1d5db;
+        }
+        
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .method-icon {
+            width: 3rem;
+            height: 3rem;
+            background-color: #2563eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .method-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .method-info {
+            color: #93c5fd;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .method-description {
+            color: #d1d5db;
+        }
+        
+        .social-card {
+            background-color: #1e293b;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .social-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .social-link:hover {
+            opacity: 0.9;
+        }
+        
+        .social-linkedin {
+            background-color: #2563eb;
+        }
+        
+        .social-github {
+            background-color: #374151;
+        }
+        
+        .social-twitter {
+            background-color: #1d9bf0;
+        }
+        
+        .opportunity-card {
+            background: linear-gradient(90deg, #2563eb, #9333ea);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .opportunity-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .opportunity-card p {
+            color: #e5e7eb;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .footer-about h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            color: #d1d5db;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer-link {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-social h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .social-link:hover {
+            background-color: #2563eb;
+        }
+        
+        .footer-copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Antony Rolex</a>
+                
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="resume.html" class="nav-link">Resume</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="index.html" class="mobile-link">Home</a>
+                <a href="about.html" class="mobile-link">About</a>
+                <a href="projects.html" class="mobile-link">Projects</a>
+                <a href="resume.html" class="mobile-link">Resume</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p>Ready to discuss your next project or explore collaboration opportunities? I'd love to hear from you.</p>
+        </div>
+    </section>
+    
+    <!-- Contact Layout -->
+    <div class="contact-layout">
+        <!-- Form Section -->
+        <section class="contact-form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Send me a message</h2>
+                    <p>Fill out the form below and I'll get back to you as soon as possible.</p>
+                </div>
+                
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject *</label>
+                        <input type="text" id="subject" name="subject" class="form-input" placeholder="What's this about?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your project or inquiry..." required minlength="10" maxlength="500"></textarea>
+                        <div class="char-count"><span id="char-count">0</span>/500 characters</div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <i class="ri-send-plane-line"></i>
+                        Send Message
+                    </button>
+                    
+                    <div id="status-message"></div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Info Section -->
+        <section class="contact-info-section">
+            <div class="info-container">
+                <div class="info-header">
+                    <h2>Contact Information</h2>
+                    <p>Here are the best ways to reach me. I'm always excited to discuss new opportunities.</p>
+                </div>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="ri-mail-line"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Email</h3>
+                            <p class="method-info">antonyrolex6@gmail.com</p>
+                            <p class="method-description">Send me an email anytime</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="ri-phone-line"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Phone</h3>
+                            <p class="method-info">+254111718548</p>
+                            <p class="method-description">Call me during business hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="ri-map-pin-line"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Location</h3>
+                            <p class="method-info">Nairobi, Kenya</p>
+                            <p class="method-description">Available for remote work</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="ri-time-line"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Response Time</h3>
+                            <p class="method-info">24 hours</p>
+                            <p class="method-description">I typically respond within a day</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="social-card">
+                    <h3>Connect on Social Media</h3>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/antony-rolex-254-9aa-" class="social-link social-linkedin">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="https://github.com/ROLEX-codes" class="social-link social-github">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                        <a href="https://x.com/antony_rolex22" class="social-link social-twitter">
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <h3>Open to Opportunities</h3>
+                    <p>
+                        I'm currently seeking full-time opportunities in software development, IoT engineering, or web development roles. 
+                        Let's discuss how I can contribute to your team!
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Antony Rolex</h3>
+                    <p>IT Graduate specializing in IoT, Web Development, Networking & Graphic Design</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="about.html" class="footer-link">About Me</a>
+                        <a href="projects.html" class="footer-link">Projects</a>
+                        <a href="resume.html" class="footer-link">Resume</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="mailto:antonyrolex6@gmail.com" class="social-link">
+                            <i class="ri-mail-line"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/antony-rolex-254-9aa-" class="social-link">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="https://github.com/ROLEX-codes" class="social-link">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2025 Antony Rolex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenu.style.display = 'none';
+            
+            mobileMenuBtn.addEventListener('click', function(event) {
+                if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                    mobileMenu.style.display = 'flex';
+                } else {
+                    mobileMenu.style.display = 'none';
+                }
+                event.stopPropagation();
+            });
+            
+            document.addEventListener('click', function() {
+                mobileMenu.style.display = 'none';
+            });
+            
+            mobileMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+
+            // Contact Form Functionality
+            const form = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const statusMessage = document.getElementById('status-message');
+            const messageTextarea = document.getElementById('message');
+            const charCount = document.getElementById('char-count');
+            
+            // Character counter
+            messageTextarea.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+            });
+
+            // Email validation
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            // Form submission
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: form.elements.name.value.trim(),
+                    email: form.elements.email.value.trim(),
+                    subject: form.elements.subject.value.trim(),
+                    message: form.elements.message.value.trim()
+                };
+                
+                // Validation
+                if (!formData.name) {
+                    showStatus('error', 'Please enter your name');
+                    return;
+                }
+                
+                if (!formData.email) {
+                    showStatus('error', 'Please enter your email address');
+                    return;
+                }
+                
+                if (!isValidEmail(formData.email)) {
+                    showStatus('error', 'Please enter a valid email address');
+                    return;
+                }
+                
+                if (!formData.subject) {
+                    showStatus('error', 'Please enter a subject');
+                    return;
+                }
+                
+                if (!formData.message) {
+                    showStatus('error', 'Please enter your message');
+                    return;
+                }
+                
+                if (formData.message.length < 10) {
+                    showStatus('error', 'Message should be at least 10 characters');
+                    return;
+                }
+                
+                // Disable submit button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="ri-loader-4-line spinner"></i> Sending...';
+                
+                try {
+                    // Using Formspree to send the email
+                    const response = await fetch('https://formspree.io/f/mgvzndnw', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: formData.name,
+                            email: formData.email,
+                            subject: formData.subject,
+                            message: formData.message,
+                            _replyto: formData.email,
+                            _subject: `New Contact: ${formData.subject}`
+                        })
+                    });
+                    
+                    const responseData = await response.json();
+                    
+                    if (response.ok) {
+                        // Show success message
+                        showStatus('success', 'Message sent successfully! I will respond within 24 hours.');
+                        
+                        // Reset form
+                        form.reset();
+                        charCount.textContent = '0';
+                    } else {
+                        // Handle Formspree errors
+                        if (responseData.errors) {
+                            const errorMsg = responseData.errors.map(error => error.message).join(', ');
+                            showStatus('error', `Error: ${errorMsg}`);
+                        } else {
+                            throw new Error('Failed to send message');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showStatus('error', 'Failed to send message. Please try again or email me directly at antonyrolex6@gmail.com');
+                } finally {
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="ri-send-plane-line"></i> Send Message';
+                }
+            });
+            
+            // Show status messages
+            function showStatus(type, message) {
+                // Clear any existing messages
+                while (statusMessage.firstChild) {
+                    statusMessage.removeChild(statusMessage.firstChild);
+                }
+                
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.innerHTML = `
+                    <i class="ri-${type === 'success' ? 'check' : 'error-warning'}-line"></i>
+                    ${message}
+                `;
+                
+                statusMessage.appendChild(alertDiv);
+                
+                // Auto-hide after 5 seconds (only for success messages)
+                if (type === 'success') {
+                    setTimeout(() => {
+                        alertDiv.style.opacity = '0';
+                        setTimeout(() => {
+                            statusMessage.removeChild(alertDiv);
+                        }, 300);
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

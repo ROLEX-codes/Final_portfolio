@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Header Styles (placeholder) */
+         /* Header Styles */
+        header {
+            background-color: #0f172a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .desktop-nav {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 2rem;
+            }
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+        
+        .mobile-menu-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu {
+            background-color: #1e293b;
+            padding: 0.75rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+        
+        .mobile-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mobile-link:hover {
+            color: #60a5fa;
+        }
+        
+        /* Hero Section */
+        .about-hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-hero p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+        
+        /* Content Section */
+        .about-content {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .about-content h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-content p {
+            font-size: 1.125rem;
+            color: #374151;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-box {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-blue {
+            color: #2563eb;
+        }
+        
+        .stat-green {
+            color: #16a34a;
+        }
+        
+        .stat-label {
+            color: #4b5563;
+        }
+        
+        .image-container {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .gpa-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            background-color: #2563eb;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        .gpa-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background-color: #f9fafb;
+        }
+        
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .timeline-header h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-header p {
+            font-size: 1.25rem;
+            color: #4b5563;
+        }
+        
+        .timeline-container {
+            position: relative;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: #bfdbfe;
+        }
+        
+        .timeline-item {
+            position: relative;
+            display: flex;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-item-left {
+            justify-content: flex-start;
+        }
+        
+        .timeline-item-right {
+            justify-content: flex-end;
+        }
+        
+        .timeline-content {
+            width: 50%;
+            padding: 0 2rem;
+        }
+        
+        .timeline-item-left .timeline-content {
+            text-align: right;
+            padding-right: 2rem;
+        }
+        
+        .timeline-item-right .timeline-content {
+            text-align: left;
+            padding-left: 2rem;
+        }
+        
+        .timeline-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-year {
+            color: #2563eb;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+        
+        .timeline-description {
+            color: #4b5563;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3rem;
+            height: 3rem;
+            background-color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .timeline-icon i {
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        /* Footer Styles (placeholder) */
+         /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .footer-about h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            color: #d1d5db;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer-link {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-social h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .social-link:hover {
+            background-color: #2563eb;
+        }
+        
+        .footer-copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+     <!-- Same Header as index.html -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Antony Rolex</a>
+                
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="resume.html" class="nav-link">Resume</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="index.html" class="mobile-link">Home</a>
+                <a href="about.html" class="mobile-link">About</a>
+                <a href="projects.html" class="mobile-link">Projects</a>
+                <a href="resume.html" class="mobile-link">Resume</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Me</h1>
+            <p>Passionate IT graduate with a drive to innovate and create solutions that make a difference</p>
+        </div>
+    </section>
+    
+    <!-- Content Section -->
+    <section class="about-content">
+        <div class="container">
+            <div class="content-grid">
+                <div>
+                    <h2>My Journey</h2>
+                    <div>
+                        <p>
+                            I'm a passionate IT graduate with a Bachelor's degree in Information Technology from Zetech University. 
+                            My journey in technology began with a curiosity about how things work and evolved into a comprehensive 
+                            skill set spanning multiple domains.
+                        </p>
+                        <p>
+                            Throughout my studies, I've developed expertise in IoT systems, creating smart solutions that bridge 
+                            the physical and digital worlds. My web development skills allow me to build engaging, responsive 
+                            applications that provide exceptional user experiences.
+                        </p>
+                        <p>
+                            With a strong foundation in networking and graphic design, I bring a unique perspective to technology 
+                            projects, combining technical proficiency with creative problem-solving. I'm always eager to learn 
+                            new technologies and take on challenging projects.
+                        </p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number stat-blue">50+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number stat-green">15+</div>
+                            <div class="stat-label">Technologies Mastered</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="image-container">
+                        <img
+                            src="https://static.readdy.ai/image/5367c5ed1b0214743924df2ae594795f/140774312886163cb6e0e25e4186c25e.jfif"
+                            alt="Antony Rolex working on IoT projects"
+                        />
+                    </div>
+                    <div class="gpa-badge">
+                        <div class="gpa-number">3.0</div>
+                        <div class="text-sm">GPA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="timeline-header">
+                <h2>My Timeline</h2>
+                <p>Key milestones in my educational and professional journey</p>
+            </div>
+            
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item timeline-item-left">
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-year">2024</div>
+                            <h3 class="timeline-title">IT Graduate & Internship</h3>
+                            <p class="timeline-description">
+                                Graduated with Bachelor's in Information Technology and completed internship at Ubuntu Waterhub Africa
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="ri-graduation-cap-line"></i>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item timeline-item-right">
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title">Networking Certification</h3>
+                            <p class="timeline-description">
+                                Obtained Huawei Networking certification, mastering TCP/IP and network security protocols
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="ri-shield-check-line"></i>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item timeline-item-left">
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-year">2025</div>
+                            <h3 class="timeline-title">Internship at Tisa Fund</h3>
+                            <p class="timeline-description">
+                                Worked as a Data Analyst Intern, visualizing data, doing data entry and learning industry best practices
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="ri-briefcase-line"></i>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item timeline-item-right">
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-year">2022</div>
+                            <h3 class="timeline-title">IoT Project Lead</h3>
+                            <p class="timeline-description">
+                                Led a team project developing a smart home automation system using Arduino and sensors
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="ri-home-wifi-line"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer Placeholder -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Antony Rolex</h3>
+                    <p>IT Graduate specializing in IoT, Web Development, Networking & Graphic Design</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="about.html" class="footer-link">About Me</a>
+                        <a href="projects.html" class="footer-link">Projects</a>
+                        <a href="resume.html" class="footer-link">Resume</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="mailto:antonyrolex6@gmail.com" class="social-link">
+                            <i class="ri-mail-line"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/antony-rolex-254-9aa-" class="social-link">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="https://github.com/ROLEX-codes" class="social-link">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2025 Antony Rolex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Initially hide the mobile menu
+        mobileMenu.style.display = 'none';
+        
+        mobileMenuBtn.addEventListener('click', function(event) {
+            // Toggle the display of the mobile menu
+            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                mobileMenu.style.display = 'flex';
+            } else {
+                mobileMenu.style.display = 'none';
+            }
+            
+            // Stop the event from bubbling up to document
+            event.stopPropagation();
+        });
+        
+        // Close mobile menu when clicking anywhere else
+        document.addEventListener('click', function() {
+            mobileMenu.style.display = 'none';
+        });
+        
+        // Prevent clicks inside the menu from closing it
+        mobileMenu.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    });
+</script>
+</body>
+</html>

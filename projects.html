@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+         /* Header Styles */
+        header {
+            background-color: #0f172a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .desktop-nav {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 2rem;
+            }
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+        
+        .mobile-menu-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu {
+            background-color: #1e293b;
+            padding: 0.75rem 1rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+        
+        .mobile-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mobile-link:hover {
+            color: #60a5fa;
+        }
+        
+        /* Hero Section */
+        .projects-hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            text-align: center;
+        }
+        
+        .projects-hero h1 {
+            font-size: 3.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .projects-hero p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+        
+        /* Filter Section */
+        .projects-filter {
+            padding: 3rem 0;
+            background-color: white;
+        }
+        
+        .filter-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .filter-btn i {
+            font-size: 1.125rem;
+        }
+        
+        .filter-btn-active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        .filter-btn-inactive {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+        
+        .filter-btn-inactive:hover {
+            background-color: #e5e7eb;
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            padding: 5rem 0;
+            background-color: #f9fafb;
+        }
+        
+        .grid-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .projects-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .projects-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .projects-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        
+        .project-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 12rem;
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+        
+        .project-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: #2563eb;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+        
+        .project-description {
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+        
+        .project-technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .technology-tag {
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .project-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .project-link i {
+            font-size: 1rem;
+        }
+        
+        .link-demo {
+            color: #2563eb;
+        }
+        
+        .link-demo:hover {
+            color: #1e40af;
+        }
+        
+        .link-code {
+            color: #4b5563;
+        }
+        
+        .link-code:hover {
+            color: #1f2937;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .footer-about h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            color: #d1d5db;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer-link {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-social h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .social-link:hover {
+            background-color: #2563eb;
+        }
+        
+        .footer-copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+     <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Antony Rolex</a>
+                
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="resume.html" class="nav-link">Resume</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="index.html" class="mobile-link">Home</a>
+                <a href="about.html" class="mobile-link">About</a>
+                <a href="projects.html" class="mobile-link">Projects</a>
+                <a href="resume.html" class="mobile-link">Resume</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="projects-hero">
+        <div class="container">
+            <h1>My Projects</h1>
+            <p>Explore my portfolio of IoT solutions, web applications, networking projects, and creative designs</p>
+        </div>
+    </section>
+    
+    <!-- Filter Section -->
+    <section class="projects-filter">
+        <div class="filter-container">
+            <div class="filter-buttons">
+                <button class="filter-btn filter-btn-active" data-filter="all">
+                    <i class="ri-apps-line"></i>
+                    All Projects
+                </button>
+                <button class="filter-btn filter-btn-inactive" data-filter="iot">
+                    <i class="ri-cpu-line"></i>
+                    IoT
+                </button>
+                <button class="filter-btn filter-btn-inactive" data-filter="web">
+                    <i class="ri-code-line"></i>
+                    Web Development
+                </button>
+                <button class="filter-btn filter-btn-inactive" data-filter="networking">
+                    <i class="ri-global-line"></i>
+                    Networking
+                </button>
+                <button class="filter-btn filter-btn-inactive" data-filter="design">
+                    <i class="ri-palette-line"></i>
+                    Graphic Design
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Grid -->
+    <section class="projects-grid">
+        <div class="grid-container">
+            <div class="projects-container" id="projects-container">
+                <!-- Projects will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Antony Rolex</h3>
+                    <p>IT Graduate specializing in IoT, Web Development, Networking & Graphic Design</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="about.html" class="footer-link">About Me</a>
+                        <a href="projects.html" class="footer-link">Projects</a>
+                        <a href="resume.html" class="footer-link">Resume</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="mailto:antonyrolex6@gmail.com" class="social-link">
+                            <i class="ri-mail-line"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/antony-rolex-254-9aa-" class="social-link">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="https://github.com/ROLEX-codes" class="social-link">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2025 Antony Rolex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            // Initially hide the mobile menu
+            mobileMenu.style.display = 'none';
+            
+            mobileMenuBtn.addEventListener('click', function(event) {
+                // Toggle the display of the mobile menu
+                if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                    mobileMenu.style.display = 'flex';
+                } else {
+                    mobileMenu.style.display = 'none';
+                }
+                
+                // Stop the event from bubbling up to document
+                event.stopPropagation();
+            });
+            
+            // Close mobile menu when clicking anywhere else
+            document.addEventListener('click', function() {
+                mobileMenu.style.display = 'none';
+            });
+            
+            // Prevent clicks inside the menu from closing it
+            mobileMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+
+            // Project data
+            const projects = [
+                {
+                    id: 1,
+                    title: "Smart Home Automation System",
+                    category: "iot",
+                    description: "Complete IoT solution for home automation with Arduino, sensors, and mobile app control",
+                    technologies: ["Arduino", "ESP32", "MQTT", "React Native", "Firebase"],
+                    image: "https://readdy.ai/api/search-image?query=Modern%20smart%20home%20control%20panel%20with%20IoT%20devices%2C%20sensors%2C%20and%20automated%20lighting%20system%2C%20sleek%20interface%20design%20with%20blue%20accent%20lighting%20and%20contemporary%20home%20interior&width=400&height=300&seq=iot-home&orientation=landscape",
+                    liveUrl: "#",
+                    githubUrl: "#"
+                },
+                {
+                    id: 2,
+                    title: "E-Commerce Platform",
+                    category: "web",
+                    description: "Full-stack e-commerce application with modern UI and secure payment integration",
+                    technologies: ["React", "Node.js", "MongoDB", "Stripe", "Tailwind CSS"],
+                    image: "https://readdy.ai/api/search-image?query=Modern%20e-commerce%20website%20interface%20showing%20product%20catalog%2C%20shopping%20cart%2C%20and%20checkout%20process%20with%20clean%20design%2C%20professional%20layout%2C%20and%20responsive%20elements&width=400&height=300&seq=ecommerce-web&orientation=landscape",
+                    liveUrl: "#",
+                    githubUrl: "#"
+                },
+                {
+                    id: 3,
+                    title: "Network Security Dashboard",
+                    category: "networking",
+                    description: "Real-time network monitoring and security analysis dashboard for enterprise networks",
+                    technologies: ["Python", "Django", "PostgreSQL", "D3.js", "Wireshark"],
+                    image: "https://readdy.ai/api/search-image?query=Network%20security%20dashboard%20with%20real-time%20monitoring%20graphs%2C%20threat%20detection%20alerts%2C%20and%20network%20topology%20visualization%20in%20dark%20theme%20with%20blue%20and%20green%20data%20visualizations&width=400&height=300&seq=network-dashboard&orientation=landscape",
+                    liveUrl: "#",
+                    githubUrl: "#"
+                },
+                {
+                    id: 4,
+                    title: "Brand Identity Package",
+                    category: "design",
+                    description: "Complete brand identity design including logo, business cards, and marketing materials",
+                    technologies: ["Adobe Illustrator", "Photoshop", "InDesign", "Figma"],
+                    image: "https://readdy.ai/api/search-image?query=Professional%20brand%20identity%20design%20showcase%20with%20logo%20variations%2C%20business%20cards%2C%20letterhead%2C%20and%20marketing%20materials%20laid%20out%20on%20clean%20white%20background%20with%20modern%20typography&width=400&height=300&seq=brand-identity&orientation=landscape",
+                    liveUrl: "#",
+                    githubUrl: "#"
+                },
+                {
+                    id: 5,
+                    title: "IoT Weather Station",
+                    category: "iot",
+                    description: "Arduino-based weather monitoring station with real-time data visualization",
+                    technologies: ["Arduino", "Sensors", "LoRa", "React", "Chart.js"],
+                    image: "https://readdy.ai/api/search-image?query=IoT%20weather%20station%20with%20Arduino%20board%2C%20multiple%20sensors%2C%20solar%20panel%2C%20and%20weatherproof%20enclosure%20installed%20outdoors%20with%20data%20transmission%20equipment&width=400&height=300&seq=weather-station&orientation=landscape",
+                    liveUrl: "#",
+                    githubUrl: "#"
+                }
+
+            ];
+            
+            // DOM elements
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectsContainer = document.getElementById('projects-container');
+            let activeFilter = 'all';
+            
+            // Initialize projects
+            renderProjects(projects);
+            
+            // Add event listeners to filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active filter
+                    activeFilter = this.dataset.filter;
+                    
+                    // Update button styles
+                    filterButtons.forEach(btn => {
+                        if (btn.dataset.filter === activeFilter) {
+                            btn.classList.remove('filter-btn-inactive');
+                            btn.classList.add('filter-btn-active');
+                        } else {
+                            btn.classList.remove('filter-btn-active');
+                            btn.classList.add('filter-btn-inactive');
+                        }
+                    });
+                    
+                    // Filter and render projects
+                    const filteredProjects = activeFilter === 'all' 
+                        ? projects 
+                        : projects.filter(project => project.category === activeFilter);
+                    
+                    renderProjects(filteredProjects);
+                });
+            });
+            
+            // Function to render projects
+            function renderProjects(projectsToRender) {
+                projectsContainer.innerHTML = '';
+                
+                projectsToRender.forEach(project => {
+                    const projectCard = document.createElement('div');
+                    projectCard.className = 'project-card';
+                    
+                    projectCard.innerHTML = `
+                        <div class="project-image-container">
+                            <img src="${project.image}" alt="${project.title}" class="project-image">
+                            <span class="project-category">${project.category.charAt(0).toUpperCase() + project.category.slice(1)}</span>
+                        </div>
+                        
+                        <div class="project-content">
+                            <h3 class="project-title">${project.title}</h3>
+                            <p class="project-description">${project.description}</p>
+                            
+                            <div class="project-technologies">
+                                ${project.technologies.map(tech => `
+                                    <span class="technology-tag">${tech}</span>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="project-links">
+                                <a href="${project.liveUrl}" class="project-link link-demo">
+                                    <i class="ri-external-link-line"></i>
+                                    Live Demo
+                                </a>
+                                <a href="${project.githubUrl}" class="project-link link-code">
+                                    <i class="ri-github-line"></i>
+                                    Code
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    
+                    projectsContainer.appendChild(projectCard);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

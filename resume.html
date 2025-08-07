@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+         /* Header Styles */
+        header {
+            background-color: #0f172a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .desktop-nav {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 2rem;
+            }
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+        
+        .mobile-menu-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu {
+            background-color: #1e293b;
+            padding: 0.75rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+        
+        .mobile-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mobile-link:hover {
+            color: #60a5fa;
+        }
+        
+        /* Hero Section */
+        .resume-hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            text-align: center;
+        }
+        
+        .resume-hero h1 {
+            font-size: 3.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resume-hero p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            max-width: 48rem;
+            margin: 0 auto 2rem;
+        }
+        
+        .download-btn {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .download-btn:hover {
+            background-color: #1d4ed8;
+        }
+        
+        /* Resume Content */
+        .resume-content {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2rem;
+        }
+        
+        .info-card {
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .card-subtitle {
+            color: #2563eb;
+            font-weight: 500;
+        }
+        
+        .card-meta {
+            color: #64748b;
+            text-align: right;
+        }
+        
+        .gpa {
+            color: #16a34a;
+            font-weight: 600;
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            color: #334155;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-icon {
+            color: #f59e0b;
+        }
+        
+        .responsibility-icon {
+            color: #2563eb;
+        }
+        
+        /* Sidebar */
+        .sidebar-section {
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .contact-icon {
+            color: #2563eb;
+        }
+        
+        .certification-item {
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .certification-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .certification-issuer {
+            color: #64748b;
+        }
+        
+        .certification-year {
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .footer-about h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            color: #d1d5db;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer-link {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-social h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .social-link:hover {
+            background-color: #2563eb;
+        }
+        
+        .footer-copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Antony Rolex</a>
+                
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="resume.html" class="nav-link">Resume</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="index.html" class="mobile-link">Home</a>
+                <a href="about.html" class="mobile-link">About</a>
+                <a href="projects.html" class="mobile-link">Projects</a>
+                <a href="resume.html" class="mobile-link">Resume</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="resume-hero">
+    <div class="container">
+        <h1>Resume</h1>
+        <p>My educational background, experience, and professional achievements</p>
+        <a href="rolex_cv.pdf" download="Antony_Rolex_Resume.pdf" class="download-btn">
+            <i class="ri-download-line"></i>
+            Download PDF Resume
+        </a>
+    </div>
+</section>
+    
+    <!-- Resume Content -->
+    <section class="resume-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <!-- Education Section -->
+                    <div class="education-section">
+                        <h2 class="section-title">Education</h2>
+                        
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Bachelor of Information Technology</h3>
+                                    <p class="card-subtitle">Zetech University</p>
+                                </div>
+                                <div class="card-meta">
+                                    <p>2020 - 2024</p>
+                                    <p class="gpa">GPA: 3.0/4.0</p>
+                                </div>
+                            </div>
+                            
+                            <ul class="info-list">
+                                <li>
+                                    <i class="ri-medal-line achievement-icon"></i>
+                                    Being selected to showcase my project in the innovation week
+                                </li>
+                                <li>
+                                    <i class="ri-medal-line achievement-icon"></i>
+                                    Dean's List for 8 consecutive semesters
+                                </li>
+                                <li>
+                                    <i class="ri-medal-line achievement-icon"></i>
+                                    Outstanding Student in IoT Development and Machine learning
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Section -->
+                    <div class="experience-section">
+                        <h2 class="section-title">Experience</h2>
+                        
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Technical Intern</h3>
+                                    <p class="card-subtitle">Ubuntu Waterhub Africa</p>
+                                </div>
+                                <p class="card-meta">2024</p>
+                            </div>
+                            
+                            <ul class="info-list">
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Contributed to water technology solutions and IoT implementations
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Assisted in developing smart water monitoring systems and vending machines
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Collaborated with engineering teams on sustainability projects
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Gained hands-on experience with water management technologies
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Developed responsive web applications using React, Node.js, php laravel framework
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Creating restful APIs and soldering
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Data Analytics Intern</h3>
+                                    <p class="card-subtitle">Tisa Fund</p>
+                                </div>
+                                <p class="card-meta">Apr 2025 - Jul 2025</p>
+                            </div>
+                            
+                            <ul class="info-list">
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Collaborated with senior developers on client projects
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Participated in code reviews and agile development processes
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Improved application performance by 25% through optimization
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">IoT Project Lead</h3>
+                                    <p class="card-subtitle">University Research Lab</p>
+                                </div>
+                                <p class="card-meta">Jan 2022 - May 2023</p>
+                            </div>
+                            
+                            <ul class="info-list">
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Led a team of 5 students in developing smart home automation system
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Designed and implemented IoT architecture using Arduino and ESP32
+                                </li>
+                                <li>
+                                    <i class="ri-arrow-right-s-line responsibility-icon"></i>
+                                    Mentored junior students in embedded systems programming
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Contact Information -->
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Contact Information</h2>
+                        
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="ri-mail-line contact-icon"></i>
+                                <span>antonyrolex6@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="ri-phone-line contact-icon"></i>
+                                <span>+254111718548</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="ri-linkedin-line contact-icon"></i>
+                                <span>linkedin.com/in/antonyrolex</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="ri-github-line contact-icon"></i>
+                                <span>github.com/ROLEX_codes</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certifications -->
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Certifications</h2>
+                        
+                        <div class="certification-item">
+                            <h3 class="certification-name">Huawei Certified Network Associate (HCNA)</h3>
+                            <p class="certification-issuer">Huawei Technologies</p>
+                            <p class="certification-year">2023</p>
+                        </div>
+                        
+                        <div class="certification-item">
+                            <h3 class="certification-name">Introduction to Cyber Security</h3>
+                            <p class="certification-issuer">Cisco</p>
+                            <p class="certification-year">2023</p>
+                        </div>
+                        
+                        <div class="certification-item">
+                            <h3 class="certification-name">Digital Strategy Brand Marketing Workshop</h3>
+                            <p class="certification-issuer">Mind Luster</p>
+                            <p class="certification-year">2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Antony Rolex</h3>
+                    <p>IT Graduate specializing in IoT, Web Development, Networking & Graphic Design</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="about.html" class="footer-link">About Me</a>
+                        <a href="projects.html" class="footer-link">Projects</a>
+                        <a href="resume.html" class="footer-link">Resume</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="mailto:antonyrolex6@gmail.com" class="social-link">
+                            <i class="ri-mail-line"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/antony-rolex-254-9aa-" class="social-link">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="https://github.com/ROLEX-codes" class="social-link">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2025 Antony Rolex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Initially hide the mobile menu
+        mobileMenu.style.display = 'none';
+        
+        mobileMenuBtn.addEventListener('click', function(event) {
+            // Toggle the display of the mobile menu
+            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                mobileMenu.style.display = 'flex';
+            } else {
+                mobileMenu.style.display = 'none';
+            }
+            
+            // Stop the event from bubbling up to document
+            event.stopPropagation();
+        });
+        
+        // Close mobile menu when clicking anywhere else
+        document.addEventListener('click', function() {
+            mobileMenu.style.display = 'none';
+        });
+        
+        // Prevent clicks inside the menu from closing it
+        mobileMenu.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    });
+</script>
+</body>
+</html>

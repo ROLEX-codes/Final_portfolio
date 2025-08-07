@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antony Rolex - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #0f172a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .desktop-nav {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 2rem;
+            }
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+        
+        .mobile-menu-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu {
+            background-color: #1e293b;
+            padding: 0.75rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+        
+        .mobile-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mobile-link:hover {
+            color: #60a5fa;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e40af, #0f172a);
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15,23,42,0.9), rgba(30,64,175,0.8), rgba(15,23,42,0.9));
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .hero-text {
+            text-align: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-text {
+                text-align: left;
+            }
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 3.75rem;
+            }
+        }
+        
+        .hero-name {
+            color: #60a5fa;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #d1d5db;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .skill-highlight {
+            color: #60a5fa;
+        }
+        
+        .skill-green {
+            color: #4ade80;
+        }
+        
+        .skill-orange {
+            color: #fb923c;
+        }
+        
+        .skill-purple {
+            color: #a78bfa;
+        }
+        
+        .skill-yellow {
+            color: #facc15;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+        }
+        
+        .primary-btn {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .primary-btn:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .secondary-btn {
+            border: 1px solid #60a5fa;
+            color: #60a5fa;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .secondary-btn:hover {
+            background-color: #60a5fa;
+            color: white;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-image {
+                justify-content: flex-end;
+            }
+        }
+        
+        .profile-container {
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 20rem;
+            height: 20rem;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            border: 4px solid rgba(37, 99, 235, 0.2);
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .profile-badge {
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            background-color: #4ade80;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50%;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        /* Skills Section */
+        .skills {
+            padding: 5rem 0;
+            background-color: #f9fafb;
+        }
+        
+        .skills-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .skills-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .skills-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        
+        .skills-subtitle {
+            font-size: 1.25rem;
+            color: #4b5563;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .skill-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s;
+        }
+        
+        .skill-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        
+        .skill-icon-container {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .icon-blue {
+            background-color: #dbeafe;
+            color: #3b82f6;
+        }
+        
+        .icon-green {
+            background-color: #dcfce7;
+            color: #22c55e;
+        }
+        
+        .icon-purple {
+            background-color: #f3e8ff;
+            color: #a855f7;
+        }
+        
+        .icon-red {
+            background-color: #fee2e2;
+            color: #ef4444;
+        }
+        
+        .icon-yellow {
+            background-color: #fef9c3;
+            color: #eab308;
+        }
+        
+        .skill-icon {
+            font-size: 1.5rem;
+        }
+        
+        .skill-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+        
+        .skill-progress {
+            margin-bottom: 1rem;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-label {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        
+        .progress-value {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background-color: #e5e7eb;
+            border-radius: 0.25rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 0.25rem;
+        }
+        
+        .fill-blue {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+        }
+        
+        .fill-green {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+        }
+        
+        .fill-purple {
+            background: linear-gradient(90deg, #a855f7, #9333ea);
+        }
+        
+        .fill-red {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+        
+        .fill-yellow {
+            background: linear-gradient(90deg, #eab308, #ca8a04);
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .footer-about h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            color: #d1d5db;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer-link {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-social h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .social-link:hover {
+            background-color: #2563eb;
+        }
+        
+        .footer-copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Antony Rolex</a>
+                
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="resume.html" class="nav-link">Resume</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="index.html" class="mobile-link">Home</a>
+                <a href="about.html" class="mobile-link">About</a>
+                <a href="projects.html" class="mobile-link">Projects</a>
+                <a href="resume.html" class="mobile-link">Resume</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" style="background-image: url('https://readdy.ai/api/search-image?query=Modern%20technology%20workspace%20with%20floating%20holographic%20displays%20showing%20IoT%20devices%2C%20network%20diagrams%2C%20and%20coding%20interfaces%20in%20a%20sleek%20dark%20blue%20environment%20with%20subtle%20lighting%20effects%20and%20professional%20tech%20atmosphere&width=1920&height=1080&seq=hero-bg&orientation=landscape')"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1 class="hero-title">Hi, I'm <span class="hero-name">Antony Rolex</span></h1>
+                    <p class="hero-subtitle">
+                        IT Graduate specializing in 
+                        <span class="skill-highlight">IoT</span>, 
+                        <span class="skill-green">Web Development</span>, 
+                        <span class="skill-orange">Data Analytics</span>, 
+                        <span class="skill-purple">Networking</span> & 
+                        <span class="skill-yellow">Graphic Design</span>
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="projects.html" class="primary-btn">View My Work</a>
+                        <a href="contact.html" class="secondary-btn">Contact Me</a>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="profile-container">
+                        <div class="profile-image">
+                            <img src="https://static.readdy.ai/image/5367c5ed1b0214743924df2ae594795f/140774312886163cb6e0e25e4186c25e.jfif" alt="Antony Rolex">
+                        </div>
+                        <div class="profile-badge">
+                            <i class="ri-code-s-slash-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section class="skills">
+        <div class="skills-container">
+            <div class="skills-header">
+                <h2 class="skills-title">Skills & Expertise</h2>
+                <p class="skills-subtitle">Technologies and tools I work with</p>
+            </div>
+            
+            <div class="skills-grid">
+                <!-- IoT Card -->
+                <div class="skill-card">
+                    <div class="skill-icon-container icon-blue">
+                        <i class="ri-cpu-line skill-icon"></i>
+                    </div>
+                    <h3 class="skill-name">IoT Development</h3>
+                    
+                    <div class="skill-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Proficiency</span>
+                            <span class="progress-value">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-blue" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-tags">
+                        <span class="skill-tag">Arduino</span>
+                        <span class="skill-tag">Sensors</span>
+                        <span class="skill-tag">Embedded Systems</span>
+                        <span class="skill-tag">MQTT</span>
+                        <span class="skill-tag">ESP32</span>
+                    </div>
+                </div>
+                
+                <!-- Web Development Card -->
+                <div class="skill-card">
+                    <div class="skill-icon-container icon-green">
+                        <i class="ri-code-line skill-icon"></i>
+                    </div>
+                    <h3 class="skill-name">Web Development</h3>
+                    
+                    <div class="skill-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Proficiency</span>
+                            <span class="progress-value">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-green" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">PHP</span>
+                    </div>
+                </div>
+                
+                <!-- Networking Card -->
+                <div class="skill-card">
+                    <div class="skill-icon-container icon-purple">
+                        <i class="ri-global-line skill-icon"></i>
+                    </div>
+                    <h3 class="skill-name">Networking</h3>
+                    
+                    <div class="skill-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Proficiency</span>
+                            <span class="progress-value">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-purple" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-tags">
+                        <span class="skill-tag">Huawei</span>
+                        <span class="skill-tag">TCP/IP</span>
+                        <span class="skill-tag">Network Security</span>
+                        <span class="skill-tag">Routing</span>
+                        <span class="skill-tag">Switching</span>
+                    </div>
+                </div>
+                
+                <!-- Data Analysis Card -->
+                <div class="skill-card">
+                    <div class="skill-icon-container icon-red">
+                        <i class="ri-bar-chart-line skill-icon"></i>
+                    </div>
+                    <h3 class="skill-name">Data Analysis</h3>
+                    
+                    <div class="skill-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Proficiency</span>
+                            <span class="progress-value">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-red" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Excel</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Data Visualization</span>
+                    </div>
+                </div>
+                <!-- Graphic Design Card -->
+<div class="skill-card">
+    <div class="skill-icon-container icon-yellow">
+        <i class="ri-palette-line skill-icon"></i>
+    </div>
+    <h3 class="skill-name">Graphic Design</h3>
+    
+    <div class="skill-progress">
+        <div class="progress-header">
+            <span class="progress-label">Proficiency</span>
+            <span class="progress-value">75%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill fill-yellow" style="width: 75%"></div>
+        </div>
+    </div>
+    
+    <div class="skill-tags">
+        <span class="skill-tag">Adobe Photoshop</span>
+        <span class="skill-tag">Illustrator</span>
+        <span class="skill-tag">UI/UX</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Branding</span>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Antony Rolex</h3>
+                    <p>IT Graduate specializing in IoT, Web Development, Networking & Graphic Design</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="about.html" class="footer-link">About Me</a>
+                        <a href="projects.html" class="footer-link">Projects</a>
+                        <a href="resume" class="footer-link">Resume</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="mailto:antonyrolex6@gmail.com" class="social-link">
+                            <i class="ri-mail-line"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/antony-rolex-254-9aa-" class="social-link">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="https://github.com/ROLEX-codes" class="social-link">
+                            <i class="ri-github-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2025 Antony Rolex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Initially hide the mobile menu
+        mobileMenu.style.display = 'none';
+        
+        mobileMenuBtn.addEventListener('click', function(event) {
+            // Toggle the display of the mobile menu
+            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                mobileMenu.style.display = 'flex';
+            } else {
+                mobileMenu.style.display = 'none';
+            }
+            
+            // Stop the event from bubbling up to document
+            event.stopPropagation();
+        });
+        
+        // Close mobile menu when clicking anywhere else
+        document.addEventListener('click', function() {
+            mobileMenu.style.display = 'none';
+        });
+        
+        // Prevent clicks inside the menu from closing it
+        mobileMenu.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    });
+</script>
+</body>
+</html>
